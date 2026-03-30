@@ -7,3 +7,6 @@ RGBLIGHT_ENABLE = no
 VIAL_ENABLE = yes
 VIAL_INSECURE = yes
 VIA_ENABLE = yes
+WPM_ENABLE = yes
+
+SRC += luna/luna.c ocean/ocean.c screens.c
