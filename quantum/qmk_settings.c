@@ -294,7 +294,10 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    return QS_tapping_hold_on_other_key_press;
+    switch (keycode) {
+        case QK_LAYER_TAP ... QK_LAYER_TAP_MAX: return true;
+        default: return QS_tapping_hold_on_other_key_press;
+    }
 }
 
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
